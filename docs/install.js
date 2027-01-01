@@ -76,9 +76,11 @@
         o.appendChild(li("Dans les paramètres de la TV, autorise « Downloader » à installer des applications inconnues."));
         o.appendChild(li("Ouvre Downloader et saisis cette adresse exactement :"));
         box.appendChild(o);
-        box.appendChild(el("div", { "class": "code", text: apk }));
+        var shortTv = (window.PLAY_CONFIG && window.PLAY_CONFIG.tvShortUrl) || "";
+        box.appendChild(el("div", { "class": "code", text: shortTv || apk }));
+        if (shortTv) box.appendChild(el("p", { "class": "muted", text: "Adresse complète (si l'adresse courte ne marche pas) : " + apk }));
         box.appendChild(el("ol", { start: "4" }, [li("Laisse le téléchargement se terminer, puis « Installer »."), li("Ouvre PLAY TV et connecte-toi avec le QR code. Les versions suivantes : Compte → Mises à jour.")]));
-        box.appendChild(el("p", { "class": "muted", text: "Astuce : l'adresse est longue. Tu peux aussi la copier depuis cette page sur un téléphone et utiliser le clavier de la télécommande mobile de ta TV." }));
+        if (!shortTv) box.appendChild(el("p", { "class": "muted", text: "Astuce : l'adresse est longue. Tu peux aussi la copier depuis cette page sur un téléphone et utiliser le clavier de la télécommande mobile de ta TV." }));
       }
     } else {
       box.appendChild(el("h3", { text: "PLAY Web pour iPhone et iPad" }));
