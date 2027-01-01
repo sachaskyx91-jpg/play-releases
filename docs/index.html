@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b0d12">
+<meta name="robots" content="noindex">
+<title>Installer PLAY</title>
+<link rel="stylesheet" href="install.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">PLAY</div>
+    <p class="lead" id="lead">Installation sur cet appareil</p>
+  </header>
+
+  <section class="card" id="main" aria-live="polite"></section>
+
+  <section id="others">
+    <h2>Autres appareils</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="share" class="card small" hidden>
+    <h2>Envoyer cette page à un autre appareil</h2>
+    <p>Scanne ce code avec le téléphone, ou envoie-lui l'adresse de la page.</p>
+    <div id="qr" class="qr" role="img" aria-label="Code QR de cette page"></div>
+    <p class="addr" id="pageAddr"></p>
+  </section>
+
+  <footer>Les mises à jour suivantes se font depuis l'application : Compte → Mises à jour.</footer>
+</main>
+<script src="config.js"></script>
+<script src="qrcode.js"></script>
+<script src="install.js"></script>
+</body>
+</html>
